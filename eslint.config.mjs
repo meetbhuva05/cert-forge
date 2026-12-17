@@ -6,7 +6,7 @@ const config = [
   ...nextTs,
   {
     ignores: [
-      "out/**",
+      "out/**", ".wrangler/**",
       ".next/**",
       "node_modules/**",
       "next-env.d.ts",

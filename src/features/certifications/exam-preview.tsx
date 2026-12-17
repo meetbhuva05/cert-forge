@@ -18,9 +18,9 @@ export function ExamPreview({
   const [answer, setAnswer] = useState<string[]>([]);
   const [reveal, setReveal] = useState(false);
   return (
-    <div className="card overflow-hidden shadow-sm">
+    <div className="card overflow-hidden shadow-(--shadow-lift)">
       <div className="flex items-center justify-between gap-3 border-b border-line bg-subtle px-4 py-2.5 text-xs">
-        <span className="font-semibold">{label}</span>
+        <span className="chip chip-accent">{label}</span>
         <span className="text-muted">Sample question · {scenarioTitle}</span>
       </div>
       <div

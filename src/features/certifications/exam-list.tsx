@@ -79,7 +79,7 @@ export function ExamList({ certificationId, basePath, typeLabel, exams }: Props)
       )}
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
         {shown.map(({ exam, running, best, state }) => (
-          <li key={exam.id} className="card flex flex-col p-5">
+          <li key={exam.id} className="card card-hover flex flex-col p-5 sm:p-6">
             <p className="eyebrow">Mock exam {exam.number}</p>
             <h2 className="mt-1 text-lg font-semibold">{exam.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{exam.description}</p>

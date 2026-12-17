@@ -23,17 +23,17 @@ export function CertificationCard({
     ["Content reviewed", formatDate(c.contentUpdated)],
   ];
   return (
-    <article className="card p-5 sm:p-6">
-      <p className="eyebrow">
+    <article className="card card-hover p-5 sm:p-6">
+      <p className="chip chip-accent">
         {c.provider} · {c.code}
       </p>
-      <Heading className="mt-1 text-xl font-semibold">{c.name}</Heading>
+      <Heading className="mt-3 text-xl font-semibold">{c.name}</Heading>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{c.summary}</p>
       <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-5">
         {facts.map(([k, v]) => (
-          <div key={k}>
-            <dt className="text-muted">{k}</dt>
-            <dd className="mt-0.5 font-medium">{v}</dd>
+          <div key={k} className="rounded-lg bg-subtle px-3 py-2.5">
+            <dt className="text-xs text-muted">{k}</dt>
+            <dd className="mt-0.5 font-semibold">{v}</dd>
           </div>
         ))}
       </dl>
@@ -48,17 +48,16 @@ export function GuideList({ content, limit }: { content: CertificationContent; l
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {content.studyGuides.slice(0, limit).map((g) => (
-        <li key={g.slug} className="card p-5">
-          <h3 className="font-semibold">
-            <Link
-              href={`${certPath(content.certification.slug)}study-guide/${g.slug}/`}
-              className="hover:text-accent hover:underline"
-            >
-              {g.title}
-            </Link>
-          </h3>
+        <li key={g.slug} className="card card-hover flex flex-col p-5">
+          <h3 className="font-semibold">{g.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">{g.description}</p>
-          <p className="mt-3 text-xs text-muted">Last reviewed {formatDate(g.lastReviewed)}</p>
+          <p className="mt-3 mb-4 text-xs text-muted">Last reviewed {formatDate(g.lastReviewed)}</p>
+          <Link
+            href={`${certPath(content.certification.slug)}study-guide/${g.slug}/`}
+            className={button("secondary", "sm", "mt-auto self-start")}
+          >
+            Read guide<span className="sr-only">: {g.title}</span>
+          </Link>
         </li>
       ))}
     </ul>

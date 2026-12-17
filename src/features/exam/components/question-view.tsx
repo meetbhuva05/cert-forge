@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, CircleX, ExternalLink } from "lucide-react";
+import { BookOpen, Check, CircleCheck, CircleX, ExternalLink, Lightbulb, X } from "lucide-react";
 import { useId, useMemo } from "react";
 import { gradeQuestion, requiredSelections } from "@/lib/scoring/score";
 import type { Question } from "@/lib/validation/schemas";
@@ -54,7 +54,9 @@ export function QuestionView({ question, answer, seed, onChange, reveal = false 
 
   return (
     <div>
-      <p className="whitespace-pre-line text-base font-medium leading-relaxed">{question.prompt}</p>
+      <p className="whitespace-pre-line text-[1.0625rem] font-semibold leading-relaxed sm:text-lg">
+        {question.prompt}
+      </p>
       <Exhibits items={question.exhibits} />
       {question.type === "matching" ? (
         <fieldset className="mt-5 space-y-3">
@@ -104,38 +106,47 @@ export function QuestionView({ question, answer, seed, onChange, reveal = false 
             {instructionFor(question)}
             {limit > 1 && !reveal && ` (${answer.length} of ${limit} selected)`}
           </legend>
-          <div className="space-y-2.5">
-            {options.map((option) => {
+          <div className="space-y-3">
+            {options.map((option, index) => {
               const checked = answer.includes(option.id);
               const correct = question.correctOptionIds.includes(option.id);
-              const tone = reveal
+              const state = reveal
                 ? correct
-                  ? "border-good bg-good-soft"
+                  ? "correct"
                   : checked
-                    ? "border-bad bg-bad-soft"
-                    : "border-line"
+                    ? "wrong"
+                    : "idle"
                 : checked
-                  ? "border-accent bg-accent-soft"
-                  : "border-line hover:border-line-strong";
+                  ? "selected"
+                  : "idle";
               const full = limit > 1 && !checked && answer.length >= limit;
               return (
-                <label
-                  key={option.id}
-                  className={`flex gap-3 rounded-md border p-3.5 text-sm leading-relaxed ${tone} ${locked ? "" : "cursor-pointer"}`}
-                >
-                  <input
-                    type={limit > 1 ? "checkbox" : "radio"}
-                    name={name}
-                    className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
-                    checked={checked}
-                    disabled={locked}
-                    aria-disabled={full || undefined}
-                    onChange={() => onChange?.(toggleSelection(answer, option.id, limit))}
-                  />
-                  <span className="min-w-0 flex-1">
+                <label key={option.id} className={`option ${locked ? "" : "option-open"}`} data-state={state}>
+                  <span className="relative shrink-0">
+                    {/* The native control stays clickable and focusable; the badge is its picture. */}
+                    <input
+                      type={limit > 1 ? "checkbox" : "radio"}
+                      name={name}
+                      className="absolute inset-0 z-10 size-7 opacity-0"
+                      checked={checked}
+                      disabled={locked}
+                      aria-disabled={full || undefined}
+                      onChange={() => onChange?.(toggleSelection(answer, option.id, limit))}
+                    />
+                    <span aria-hidden="true" className="option-key" data-square={limit > 1 || undefined}>
+                      {state === "correct" ? (
+                        <Check className="size-4" />
+                      ) : state === "wrong" ? (
+                        <X className="size-4" />
+                      ) : (
+                        String.fromCharCode(65 + index)
+                      )}
+                    </span>
+                  </span>
+                  <span className="min-w-0 flex-1 pt-0.5">
                     <span className="block">{option.text}</span>
                     {reveal && (
-                      <span className="mt-2 block">
+                      <span className="mt-2.5 block border-t border-fg/10 pt-2.5 text-sm">
                         <Verdict correct={correct} chosen={checked} />
                         <span className="mt-1 block text-muted">{option.explanation}</span>
                       </span>
@@ -155,35 +166,48 @@ export function QuestionView({ question, answer, seed, onChange, reveal = false 
 function Explanation({ question, answer }: { question: Question; answer: Answer }) {
   const outcome = gradeQuestion(question, answer);
   return (
-    <section className="mt-6 rounded-md border border-line bg-subtle p-4 text-sm leading-relaxed">
+    <section className="mt-6 overflow-hidden rounded-xl border border-line bg-surface text-sm leading-relaxed">
       <p
-        className={`font-semibold ${outcome === "correct" ? "text-good" : outcome === "incorrect" ? "text-bad" : "text-warn"}`}
+        className={`flex items-center gap-2 px-4 py-3 font-semibold ${outcome === "correct" ? "bg-good-soft text-good" : outcome === "incorrect" ? "bg-bad-soft text-bad" : "bg-warn-soft text-warn"}`}
       >
+        {outcome === "correct" ? (
+          <CircleCheck aria-hidden="true" className="size-5" />
+        ) : (
+          <CircleX aria-hidden="true" className="size-5" />
+        )}
         {outcome === "correct"
           ? "You answered correctly."
           : outcome === "incorrect"
             ? "Not quite."
             : "You did not answer this question."}
       </p>
-      <h3 className="mt-3 font-semibold">Why this is the best answer</h3>
-      <p className="mt-1">{question.explanation}</p>
-      <h3 className="mt-3 font-semibold">Documentation</h3>
-      <ul className="mt-1 space-y-1">
-        {question.references.map((ref) => (
-          <li key={ref.url}>
-            <a
-              className="link inline-flex items-center gap-1"
-              href={ref.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {ref.title}
-              <ExternalLink aria-hidden="true" className="size-3.5" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="p-4">
+        <h3 className="flex items-center gap-2 font-semibold">
+          <Lightbulb aria-hidden="true" className="size-4 text-accent" />
+          Why this is the best answer
+        </h3>
+        <p className="mt-1.5">{question.explanation}</p>
+        <h3 className="mt-4 flex items-center gap-2 font-semibold">
+          <BookOpen aria-hidden="true" className="size-4 text-accent" />
+          Documentation
+        </h3>
+        <ul className="mt-1 space-y-1">
+          {question.references.map((ref) => (
+            <li key={ref.url}>
+              <a
+                className="link inline-flex items-center gap-1"
+                href={ref.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {ref.title}
+                <ExternalLink aria-hidden="true" className="size-3.5" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

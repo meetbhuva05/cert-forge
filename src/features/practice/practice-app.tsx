@@ -199,11 +199,10 @@ export function PracticeApp({ certificationId, domains, questions, scenarios }: 
   return (
     <div className="card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
-        <p className="text-sm font-medium" role="status">
+        <p className="flex flex-wrap items-center gap-2 text-sm font-semibold" role="status">
           Question {run.index + 1} of {asked.length}
-          <span className="ml-2 text-muted">
-            {domains.find((d) => d.id === question.domainId)?.name} · {question.difficulty}
-          </span>
+          <span className="chip chip-accent">{domains.find((d) => d.id === question.domainId)?.name}</span>
+          <span className="chip">{question.difficulty}</span>
         </p>
         <div className="flex gap-2">
           <button
@@ -224,7 +223,13 @@ export function PracticeApp({ certificationId, domains, questions, scenarios }: 
           </button>
         </div>
       </div>
-      <div className="p-5 sm:p-6">
+      <progress
+        className="exam-progress rounded-none"
+        value={run.checked.length}
+        max={asked.length}
+        aria-label="Questions checked"
+      />
+      <div className="p-5 sm:p-7">
         {scenario && (
           <details key={scenario.id} className="mb-5 rounded-md border border-line p-4 text-sm" open>
             <summary className="font-semibold">Scenario</summary>

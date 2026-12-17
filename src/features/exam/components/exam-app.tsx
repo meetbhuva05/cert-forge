@@ -221,8 +221,8 @@ export function ExamApp({ certification, basePath, exam, questions, scenarios }:
         rightLabel="Question"
         left={<ScenarioPanel scenario={scenario} context={question.context} />}
         right={
-          <div className="max-w-prose" onKeyDown={onKeyDown}>
-            <h2 className="mb-3 text-sm font-semibold text-muted">Question {index + 1}</h2>
+          <div className="w-full max-w-2xl" onKeyDown={onKeyDown}>
+            <h2 className="chip chip-accent mb-3">Question {index + 1}</h2>
             <QuestionView
               key={question.id}
               question={question}

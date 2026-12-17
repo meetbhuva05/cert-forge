@@ -129,15 +129,20 @@ export default async function CertificationPage({ params }: Props) {
           <h2 className="text-xl font-semibold">Available mock exams</h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {exams.map((e) => (
-              <li key={e.id} className="card p-5">
-                <h3 className="font-semibold">
-                  <Link href={`${base}mock-exams/${e.id}/`} className="hover:text-accent hover:underline">
-                    {e.title}
-                  </Link>
-                </h3>
+              <li key={e.id} className="card card-hover flex flex-col p-5">
+                <h3 className="font-semibold">{e.title}</h3>
                 <p className="mt-1 text-sm text-muted">
                   {e.questionCount} questions · {e.durationMinutes} minutes
                 </p>
+                <div className="mt-auto flex flex-wrap gap-3 pt-4">
+                  {/* Plain anchor: a full page load keeps third-party scripts out of the exam. */}
+                  <a href={`${base}mock-exams/${e.id}/session/`} className={button("primary", "sm")}>
+                    Start exam<span className="sr-only">: {e.title}</span>
+                  </a>
+                  <Link href={`${base}mock-exams/${e.id}/`} className={button("secondary", "sm")}>
+                    Details<span className="sr-only"> for {e.title}</span>
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>

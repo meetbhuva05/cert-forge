@@ -157,10 +157,12 @@ export default function HomePage() {
 
         <section className="pt-16">
           <h2 className="text-2xl font-semibold">Why use {site.name}?</h2>
-          <ul className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map(({ icon: Icon, title, text }) => (
-              <li key={title}>
-                <Icon aria-hidden="true" className="size-5 text-accent" />
+              <li key={title} className="card card-hover p-5">
+                <span className="grid size-10 place-items-center rounded-xl bg-accent-soft">
+                  <Icon aria-hidden="true" className="size-5 text-accent" />
+                </span>
                 <h3 className="mt-3 font-semibold">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
               </li>
@@ -172,9 +174,9 @@ export default function HomePage() {
           <h2 className="text-2xl font-semibold">How it works</h2>
           <ol className="mt-6 grid gap-4 md:grid-cols-5">
             {steps.map(([title, text], i) => (
-              <li key={title} className="border-t-2 border-accent pt-3">
-                <p className="text-sm font-semibold text-accent">Step {i + 1}</p>
-                <h3 className="mt-1 font-semibold">{title}</h3>
+              <li key={title} className="card p-4">
+                <p className="chip chip-accent">Step {i + 1}</p>
+                <h3 className="mt-3 font-semibold">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
               </li>
             ))}
