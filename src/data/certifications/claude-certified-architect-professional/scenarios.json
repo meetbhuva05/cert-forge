@@ -89,7 +89,7 @@
     "certificationId": "ccar-p",
     "title": "Multi-tenant analytics assistant",
     "organization": "A B2B software vendor with several hundred business customers.",
-    "context": "The vendor adds an assistant that answers questions about a customer's own data by calling query tools, and can schedule reports. It currently connects to one MCP server exposing 60 tools, many added for internal administration.",
+    "context": "You are the solution architect at a B2B software vendor with several hundred business customers. The company adds an assistant that answers questions about a customer's own data by calling query tools, and can schedule reports. It currently connects to one MCP server exposing 60 tools, many added for internal administration.",
     "requirements": [
       "One customer's data must never appear in another customer's answer.",
       "Median answer latency should stay low as more tools are added.",
