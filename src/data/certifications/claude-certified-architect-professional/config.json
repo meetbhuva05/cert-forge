@@ -1,0 +1,100 @@
+{
+  "id": "ccar-p",
+  "slug": "claude-certified-architect-professional",
+  "name": "Claude Certified Architect – Professional",
+  "shortName": "Claude Architect Professional",
+  "code": "CCAR-P",
+  "provider": "Anthropic",
+  "summary": "Scenario-based preparation for Anthropic's professional-level architect certification: solution design, integration, evaluation, governance and operations for production Claude systems.",
+  "overview": [
+    "The Claude Certified Architect – Professional certification validates that someone can design, build and deliver production-grade AI solutions with Claude in an architect role, across the full lifecycle of a system.",
+    "The exam is scenario-based. It asks you to choose between plausible designs under stated constraints such as data residency, latency ceilings, reversibility of actions and operational ownership, so preparation is mostly about trade-offs, not recall."
+  ],
+  "audience": [
+    "Solution architects, AI/ML engineers, technical leads and senior software engineers who own or significantly contribute to Claude-powered systems.",
+    "People with roughly three or more years in systems architecture or platform engineering and at least six months of hands-on Claude work in production.",
+    "Holders of the Foundations certification who want to progress. Foundations is recommended but not required."
+  ],
+  "questionTypes": ["single", "multiple"],
+  "officialLinks": [
+    {
+      "title": "Official exam guide, version 1.1 (PDF)",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "title": "Anthropic certification page (Partner Academy)",
+      "url": "https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification"
+    },
+    {
+      "title": "Anthropic exams at Pearson VUE",
+      "url": "https://www.pearsonvue.com/us/en/anthropic.html"
+    }
+  ],
+  "roadmap": [
+    {
+      "title": "Read the official exam guide",
+      "detail": "Self-assess against every objective in the blueprint and note the ones you have never done in production."
+    },
+    {
+      "title": "Close foundation gaps",
+      "detail": "The guide treats the Foundations exam scope as assumed knowledge. Revisit prompting, tool use and Claude Code basics first."
+    },
+    {
+      "title": "Study by weight",
+      "detail": "Integration, Solution Design, Evaluation and Governance together make up most of the exam. Start there."
+    },
+    {
+      "title": "Practice by domain",
+      "detail": "Use practice mode, read why each rejected option fails, and bookmark the ones you guessed."
+    },
+    {
+      "title": "Sit a timed mock exam",
+      "detail": "Practice the pace of under two minutes per item and review every answer afterwards."
+    },
+    {
+      "title": "Build something real",
+      "detail": "Deliver at least one end-to-end solution with retrieval or tools, an evaluation suite, observability and layered guardrails."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How many questions are on the CCAR-P exam and how long is it?",
+      "a": "Version 1.1 of the official exam guide lists 70 items, of which 60 are scored and 10 are unscored, with a 120-minute time limit."
+    },
+    {
+      "q": "What is the passing score?",
+      "a": "A scaled score of 720 on a scale of 100 to 1,000. The percentage shown by our mock exams is a raw practice score and cannot be converted to the official scaled score."
+    },
+    {
+      "q": "Is Foundations required first?",
+      "a": "No. The guide lists no prerequisites. It recommends the Foundations certification as preparation."
+    },
+    {
+      "q": "Are these real exam questions?",
+      "a": "No. Every question here is original, written from the public exam blueprint and product documentation. We do not use dumps or recalled exam content."
+    },
+    {
+      "q": "Is this site affiliated with Anthropic?",
+      "a": "No. This is an independent preparation resource."
+    }
+  ],
+  "lastVerified": "2026-12-17",
+  "contentUpdated": "2026-12-17",
+  "order": 1,
+  "focus": "solution design, integration, evaluation, governance and operations",
+  "examVersions": [
+    {
+      "questionCount": 70,
+      "scoredCount": 60,
+      "durationMinutes": 120,
+      "format": "Scenario-based multiple-choice items; each item states how many responses to select",
+      "delivery": "Proctored: online and/or test center",
+      "prerequisites": "None (Foundations certification recommended)",
+      "passingScore": "Scaled score of 720 on a scale of 100 to 1,000",
+      "fee": "USD 175",
+      "validity": "12 months from the date awarded",
+      "guideVersion": "1.1",
+      "guideEffective": "2026-12-07"
+    }
+  ]
+}

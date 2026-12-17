@@ -1,0 +1,104 @@
+[
+  {
+    "id": "design",
+    "number": 1,
+    "name": "Solution Design and Architecture",
+    "weight": 18,
+    "summary": "Delegation between Claude and people, architecture evaluation, pattern selection, orchestration and deployment surface choice.",
+    "objectives": [
+      { "id": "delegation", "name": "Task delegation between Claude and humans" },
+      { "id": "e2e-evaluation", "name": "End-to-end architecture evaluation" },
+      { "id": "pattern-selection", "name": "Architectural pattern selection" },
+      { "id": "orchestration", "name": "Orchestrator and subagent decomposition" },
+      { "id": "value", "name": "Value-based architectural decisions" },
+      { "id": "surface-runtime", "name": "Deployment surface and agent runtime selection" }
+    ]
+  },
+  {
+    "id": "prompting",
+    "number": 2,
+    "name": "Claude Models, Prompting, and Context Engineering",
+    "weight": 13,
+    "summary": "Model tier selection, system prompt repair, prompting techniques, token economics, caching and context lifecycle.",
+    "objectives": [
+      { "id": "model-tier", "name": "Model tier selection" },
+      { "id": "system-prompt", "name": "System prompt diagnosis and revision" },
+      { "id": "technique", "name": "Prompting technique selection" },
+      { "id": "context-economics", "name": "Context composition and token economics" },
+      { "id": "caching", "name": "Cache breakpoints and reusable packaging" },
+      { "id": "context-lifecycle", "name": "Reasoning effort and context lifecycle" }
+    ]
+  },
+  {
+    "id": "integration",
+    "number": 3,
+    "name": "Integration",
+    "weight": 21,
+    "summary": "Least-privilege tools, authentication, performance constraints, monitoring, retrieval, connection mechanisms and reliability.",
+    "objectives": [
+      { "id": "least-privilege", "name": "Least-privilege tool configuration" },
+      { "id": "authz", "name": "Authentication and authorization posture" },
+      { "id": "constraint", "name": "Relieving the binding performance constraint" },
+      { "id": "monitoring", "name": "Instrumentation and monitoring gaps" },
+      { "id": "retrieval", "name": "Retrieval architecture selection" },
+      { "id": "connection", "name": "Connection mechanism selection" },
+      { "id": "discovery", "name": "Progressive discovery vs. monolithic context loading" },
+      { "id": "reliability", "name": "Production reliability controls" }
+    ]
+  },
+  {
+    "id": "evaluation",
+    "number": 4,
+    "name": "Evaluation, Testing, and Optimization",
+    "weight": 17,
+    "summary": "Evaluation coverage, success criteria, LLM judges, experiments, trace diagnosis, cost and latency, and model migration.",
+    "objectives": [
+      { "id": "coverage", "name": "Evaluation coverage gaps" },
+      { "id": "derive-evals", "name": "Deriving evaluations from business processes" },
+      { "id": "judge", "name": "LLM-as-judge design and bias" },
+      { "id": "experiment", "name": "Experimental design for configuration comparison" },
+      { "id": "root-cause", "name": "Root-cause isolation from logs and traces" },
+      { "id": "cost-latency", "name": "Cost and latency optimization" },
+      { "id": "migration", "name": "Model version migration" }
+    ]
+  },
+  {
+    "id": "governance",
+    "number": 5,
+    "name": "Governance, Safety, and Risk Management",
+    "weight": 16,
+    "summary": "Guardrail placement, prompt injection, risk ranking, human checkpoints, compliance controls and bias.",
+    "objectives": [
+      { "id": "guardrails", "name": "Guardrail placement" },
+      { "id": "injection", "name": "Prompt injection surface and controls" },
+      { "id": "risk", "name": "Risk assessment and ranking" },
+      { "id": "hitl", "name": "Human-in-the-loop checkpoints" },
+      { "id": "compliance", "name": "Architectural controls for compliance obligations" },
+      { "id": "bias", "name": "Bias source identification and mitigation" }
+    ]
+  },
+  {
+    "id": "stakeholders",
+    "number": 6,
+    "name": "Stakeholder Communication and Lifecycle Management",
+    "weight": 7,
+    "summary": "Commitments the architecture cannot keep, decision records and operational handoff.",
+    "objectives": [
+      { "id": "commitments", "name": "Unsupportable commitments in requirements and SLAs" },
+      { "id": "adr", "name": "Architecture decision records" },
+      { "id": "handoff", "name": "Operational handoff completeness" }
+    ]
+  },
+  {
+    "id": "enablement",
+    "number": 7,
+    "name": "Developer Productivity and Operational Enablement",
+    "weight": 8,
+    "summary": "Distributing Claude Code workflows, configuring the Agent SDK and Claude Code, and keeping humans accountable for generated code.",
+    "objectives": [
+      { "id": "packaging", "name": "Packaging and distributing Claude Code workflows" },
+      { "id": "configuration", "name": "Agent SDK and Claude Code configuration" },
+      { "id": "accountability", "name": "Accountability for AI-generated code" }
+    ]
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "claims-intake",
+    "certificationId": "ccar-p",
+    "title": "Insurance claims intake",
+    "organization": "A regional property insurer with about 1,400 employees.",
+    "context": "The insurer is building a Claude-based pipeline that reads claim submissions (forms, photos, repair estimates and free-text emails), extracts structured fields, checks them against the policy, and prepares a recommendation. Volume is about 9,000 claims a day, most of them arriving during business hours. Adjusters currently spend most of their time on data entry.",
+    "requirements": [
+      "Cut adjuster data-entry time without reducing payment accuracy.",
+      "Every payment decision must be attributable to a named person or an approved rule.",
+      "Extracted fields are written to a claims system that rejects malformed records."
+    ],
+    "constraints": [
+      "Payments are effectively irreversible once released.",
+      "Claimant documents contain personal and sometimes health information.",
+      "Extraction for a new claim should be available to an adjuster within a few minutes."
+    ]
+  },
+  {
+    "id": "retail-support",
+    "certificationId": "ccar-p",
+    "title": "Retail customer support agent",
+    "organization": "An online retailer operating in several countries.",
+    "context": "A support agent answers order questions in chat, looks up orders, issues refunds and updates addresses through internal tools. Its system prompt is about 6,000 tokens of policy and tool guidance that is identical for every conversation. Traffic triples during seasonal sales.",
+    "requirements": [
+      "First response should feel immediate to a customer.",
+      "Refunds above a set amount need a supervisor.",
+      "Answers must follow the current returns policy."
+    ],
+    "constraints": [
+      "Customers can paste anything into the chat, including content copied from websites and emails.",
+      "The payments service sometimes responds after the caller has already timed out.",
+      "Inference cost per conversation is under review by finance."
+    ]
+  },
+  {
+    "id": "treasury-ops",
+    "certificationId": "ccar-p",
+    "title": "Bank operations assistant",
+    "organization": "A commercial bank's operations group.",
+    "context": "The bank wants an assistant that investigates failed payments by reading ledger entries, message logs and runbooks, and then proposes a repair. The bank already runs its workloads in one major cloud and holds its data-residency and audit attestations there.",
+    "requirements": [
+      "Every tool call and its inputs must be auditable.",
+      "Analysts must be able to see why a repair was proposed.",
+      "Repairs that move funds are approved by a second analyst."
+    ],
+    "constraints": [
+      "Model inputs must stay inside the bank's existing cloud provider boundary.",
+      "The platform team is small and wants to own as little custom infrastructure as the constraints allow.",
+      "Regulators can request a record of any automated action."
+    ]
+  },
+  {
+    "id": "care-knowledge",
+    "certificationId": "ccar-p",
+    "title": "Clinical knowledge assistant",
+    "organization": "A hospital network.",
+    "context": "Staff ask questions about internal clinical protocols, pharmacy rules and operational procedures. The corpus is about 40,000 documents that change weekly, and access differs by role and facility. Answers are used at the point of care.",
+    "requirements": [
+      "Answers must cite the protocol passage they rely on.",
+      "A user must never see content their role cannot open in the source system.",
+      "Superseded protocols must stop being used promptly."
+    ],
+    "constraints": [
+      "Many queries use exact identifiers such as protocol codes and drug names.",
+      "Documents are uploaded by many departments, including some received from outside vendors.",
+      "A wrong answer delivered confidently is worse than no answer."
+    ]
+  },
+  {
+    "id": "dev-platform",
+    "certificationId": "ccar-p",
+    "title": "Engineering organization adopting Claude Code",
+    "organization": "A software company with 30 product teams.",
+    "context": "One team built a successful Claude Code workflow: a few skills, a hook that runs tests and linting, a review subagent and two MCP server connections. Leadership wants every team to have it, including in CI where no person is watching the terminal.",
+    "requirements": [
+      "Teams can add their own conventions.",
+      "Unattended runs must not be able to push to protected branches or reach production.",
+      "Engineers remain accountable for what they merge."
+    ],
+    "constraints": [
+      "The platform team cannot review each team's local configuration.",
+      "CI runners hold deployment credentials for some services.",
+      "Some repositories accept pull requests from outside contributors."
+    ]
+  },
+  {
+    "id": "saas-analytics",
+    "certificationId": "ccar-p",
+    "title": "Multi-tenant analytics assistant",
+    "organization": "A B2B software vendor with several hundred business customers.",
+    "context": "The vendor adds an assistant that answers questions about a customer's own data by calling query tools, and can schedule reports. It currently connects to one MCP server exposing 60 tools, many added for internal administration.",
+    "requirements": [
+      "One customer's data must never appear in another customer's answer.",
+      "Median answer latency should stay low as more tools are added.",
+      "Releases are weekly and must not silently reduce answer quality."
+    ],
+    "constraints": [
+      "The same application service handles all tenants.",
+      "Customers store free text in their records, which the assistant reads.",
+      "The evaluation budget allows a few thousand graded runs per release."
+    ]
+  },
+  {
+    "id": "diligence-research",
+    "certificationId": "ccar-p",
+    "title": "Due-diligence research system",
+    "organization": "An investment advisory firm.",
+    "context": "Analysts request a report on an acquisition target. An orchestrator creates subagents that research filings, news, litigation and technology, then the orchestrator writes a combined report. Reports take many minutes and some runs have produced confident claims that no source supports.",
+    "requirements": [
+      "Every material claim must be traceable to a source.",
+      "A failed research branch must be visible, not silently missing.",
+      "Cost per report has a ceiling agreed with the business."
+    ],
+    "constraints": [
+      "Sources are public web pages and documents of mixed reliability.",
+      "Subagents do not share a context window.",
+      "Analysts, not the system, give the investment recommendation."
+    ]
+  },
+  {
+    "id": "logistics-migration",
+    "certificationId": "ccar-p",
+    "title": "Logistics exception handling",
+    "organization": "A freight forwarder.",
+    "context": "A production Claude system classifies shipment exceptions from emails and drafts the next action for a coordinator. The model version in use has been announced for retirement. The team has an evaluation set assembled at launch and an LLM judge that scores drafted actions.",
+    "requirements": [
+      "Misrouting rate must not rise after the change.",
+      "The migration must finish before the retirement date.",
+      "Coordinators keep approving drafts before anything is sent."
+    ],
+    "constraints": [
+      "Exception types have shifted since launch, with a new carrier and new customs rules.",
+      "Coordinator review shows the judge often disagrees with them.",
+      "Engineering time is limited to two people for a few weeks."
+    ]
+  }
+]
