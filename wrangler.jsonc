@@ -1,0 +1,12 @@
+{
+  // Static site only: upload the exported files. Without this file `wrangler deploy`
+  // assumes a server-rendered Next.js app and fails.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cert-forge",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+}

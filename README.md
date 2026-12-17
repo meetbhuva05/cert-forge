@@ -52,15 +52,19 @@ For end-to-end tests run `npx playwright install chromium` once, or use an insta
 $env:PW_CHANNEL="msedge"; npm run test:e2e
 ```
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers, static assets)
+
+`wrangler.jsonc` uploads the exported `out/` folder. No server code runs, and no OpenNext adapter is needed.
 
 1. Push the repository to GitHub.
-2. In Cloudflare: Workers & Pages, create a Pages project from the repository.
-3. Build command: `npm run build`. Output directory: `out`. Environment variable `NODE_VERSION=22`.
-4. Add the variables from `.env.example` that you use.
-5. Custom domain: in the project, Custom domains, add the domain and follow the DNS instructions.
+2. In Cloudflare: Workers & Pages, create an application from the repository. The project name must match `name` in `wrangler.jsonc` (`cert-forge`).
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+4. Add the variables from `.env.example` that you use as **build** variables: they are embedded at build time.
+5. Custom domain: in the Worker, Settings, Domains & Routes, add the domain.
 6. HTTPS: Cloudflare issues certificates automatically. Turn on "Always Use HTTPS". `_headers` sends HSTS.
 7. Set `NEXT_PUBLIC_SITE_URL` to the final origin and rebuild.
+
+A Cloudflare Pages project also works: build command `npm run build`, output directory `out`.
 
 Any static host works if it serves `index.html` for directories and `404.html` for misses. Apply the headers from `out/_headers` using that host's mechanism.
 
