@@ -135,5 +135,23 @@
       "ccarp-enablement-shared-memory",
       "ccarp-enablement-enforce-format"
     ]
+  },
+  {
+    "id": "fresh-mix",
+    "certificationId": "ccar-p",
+    "number": 3,
+    "title": "Fresh Mix (35 questions)",
+    "description": "A half-length timed exam drawn anew each time you start it. It follows the official domain weighting and prefers questions you have not seen, so retakes differ as the published bank grows.",
+    "guideVersion": "1.1",
+    "durationMinutes": 60,
+    "questionCount": 35,
+    "difficulty": "mixed",
+    "isFullLength": false,
+    "status": "published",
+    "updated": "2026-12-18",
+    "questionIds": [],
+    "draw": {
+      "count": 35
+    }
   }
 ]

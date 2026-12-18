@@ -98,7 +98,10 @@ export const examSchema = z.object({
   isFullLength: z.boolean(),
   status: z.enum(["draft", "published"]),
   updated: isoDate,
-  questionIds: z.array(id).min(1),
+  /** Fixed exams list their questions. A drawn exam leaves this empty and sets `draw`. */
+  questionIds: z.array(id),
+  /** Draw this many questions from the whole published bank each time the exam is started. */
+  draw: z.object({ count: z.number().int().positive() }).optional(),
 });
 
 export const certificationSchema = z.object({

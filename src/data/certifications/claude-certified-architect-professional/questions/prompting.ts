@@ -155,41 +155,35 @@ export default defineDomain("prompting", [
     level: "hard",
     scenario: "diligence-research",
     prompt:
-      "A long-running research branch builds up hundreds of thousands of tokens of page content. Late in the run it repeats searches and loses earlier findings. Findings and their sources must survive the whole run.\n\nWhich two measures should you apply? (Select two.)",
+      "A long-running research branch builds up hundreds of thousands of tokens of page content. Late in the run it repeats searches and loses earlier findings. Findings and their sources must survive the whole run.\n\nWhich measure should you apply?",
     options: [
       [
         "window",
         false,
-        "Keep every page in context and move to the model with the largest window",
+        "Keep every page in context and move to the model with the largest window, accepting the extra cost per turn",
         "A larger window postpones the problem while cost and latency keep rising with each turn.",
       ],
       [
         "clear",
         true,
-        "Clear old tool results once the relevant facts have been extracted from them",
-        "Stale raw results are the bulk of the growth. Removing them frees room while the extracted facts remain.",
+        "Write findings and sources to a memory store the agent reads back, and clear old tool results once facts are extracted",
+        "Stale raw results are the bulk of the growth, so removing them frees room, and durable notes keep findings and provenance from being lost.",
       ],
       [
         "restart",
         false,
-        "Restart the branch with an empty context after every few searches it performs",
+        "Restart the branch with an empty context after every few searches it performs, passing along only the original task",
         "Restarting without carried state repeats work and discards findings.",
-      ],
-      [
-        "memory",
-        true,
-        "Have the agent write findings and sources to a memory store that it reads back",
-        "Durable notes survive clearing or summarization, so findings and provenance are not lost.",
       ],
       [
         "cache",
         false,
-        "Cache the growing history so that it stops counting against the context window",
+        "Cache the growing history so that it stops counting against the context window, and keep every page in it",
         "Caching reduces price and latency for repeated prefixes. Cached tokens still occupy the context window.",
       ],
     ],
     why: "Long sessions need a lifecycle plan: remove what is no longer needed and persist what is. Compaction is another option when conversation history itself dominates.",
     refs: ["contextEditing", "memory", "compaction"],
-    version: 2,
+    version: 3,
   },
 ]);

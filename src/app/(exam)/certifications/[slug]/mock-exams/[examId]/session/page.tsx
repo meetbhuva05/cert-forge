@@ -22,12 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SessionPage({ params }: Props) {
   const { slug, examId } = await params;
-  const { certification, exam, questions, scenarios } = getExam(slug, examId);
+  const { certification, exam, questions, scenarios, domains } = getExam(slug, examId);
   return (
     <ExamApp
       certification={{ id: certification.id, name: certification.name, code: certification.code }}
       basePath={examPath(slug, examId)}
       exam={exam}
+      domains={domains.map((d) => ({ id: d.id, weight: d.weight }))}
       questions={questions}
       scenarios={scenarios}
     />

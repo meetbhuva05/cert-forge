@@ -60,7 +60,8 @@ export function getExam(slug: string, examId: string) {
   const exam = content.exams.find((e) => e.id === examId);
   if (!exam) throw new Error(`Unknown exam: ${examId}`);
   const byId = new Map(content.questions.map((q) => [q.id, q]));
-  const questions = exam.questionIds.map((id) => byId.get(id)!);
+  // A drawn exam can show any published question, so the client receives the whole bank.
+  const questions = exam.draw ? content.questions : exam.questionIds.map((id) => byId.get(id)!);
   const used = new Set(questions.map((q) => q.scenarioId));
   return { ...content, exam, questions, scenarios: content.scenarios.filter((s) => used.has(s.id)) };
 }

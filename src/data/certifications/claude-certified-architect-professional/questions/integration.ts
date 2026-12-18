@@ -235,41 +235,35 @@ export default defineDomain("integration", [
     level: "medium",
     scenario: "retail-support",
     prompt:
-      "During a sale the model API returns 429 responses, the client retries each one immediately, and error volume climbs. Customers should get predictable behaviour even while demand exceeds the limit.\n\nWhich two changes should you make? (Select two.)",
+      "During a sale the model API returns 429 responses, the client retries each one immediately, and error volume climbs. Customers should get predictable behaviour even while demand exceeds the limit.\n\nWhich change should you make?",
     options: [
       [
         "parallel",
         false,
-        "Send every request twice in parallel and use whichever one succeeds first",
+        "Send every request twice in parallel and use whichever one succeeds first, to cut the waiting time",
         "This doubles the demand on an already throttled limit.",
       ],
       [
         "backoff",
         true,
-        "Wait as the retry-after header directs, with exponential backoff and jitter",
-        "Respecting the server's guidance stops retries from adding to the load that caused throttling.",
+        "Back off as retry-after directs, with jitter, and queue with capped concurrency and a degraded reply path",
+        "Respecting the server's guidance stops retries from adding to the load that caused throttling, and shaping demand keeps bursts from becoming failures and gives customers predictable behaviour.",
       ],
       [
         "drop",
         false,
-        "Treat each 429 as a permanent error and show the failure without retrying",
+        "Treat each 429 as a permanent error and show the failure at once, without retrying the request later",
         "Rate limiting is transient, so giving up loses work that would succeed shortly.",
-      ],
-      [
-        "shape",
-        true,
-        "Queue and cap concurrency, with a degraded reply path when the queue is long",
-        "Shaping demand prevents bursts from becoming failures and gives customers predictable behavior.",
       ],
       [
         "keys",
         false,
-        "Rotate requests across several API keys that belong to the same organization",
+        "Rotate requests across several API keys that belong to the same organization to spread the load",
         "New keys in the same organization do not create capacity, and limits are not meant to be bypassed this way.",
       ],
     ],
     why: "Read the error type and respond to it. Throttling calls for backoff that honors server guidance, plus admission control upstream.",
     refs: ["errors"],
-    version: 2,
+    version: 3,
   },
 ]);

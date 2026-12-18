@@ -10,6 +10,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { sessionKey } from "@/lib/storage/schema";
 import type { Exam, Question, Scenario } from "@/lib/validation/schemas";
 import { useHydratedProgress, useProgressStore } from "../store/progress-store";
+import { drawBalanced, lastSeenFrom } from "../utils/draw";
 import { isExpired } from "../utils/timer";
 import { Navigator } from "./navigator";
 import { QuestionView } from "./question-view";
@@ -21,11 +22,13 @@ export interface ExamAppProps {
   certification: { id: string; name: string; code: string };
   basePath: string;
   exam: Exam;
+  /** Only needed for drawn exams: the weighting a fresh draw follows. */
+  domains: { id: string; weight: number }[];
   questions: Question[];
   scenarios: Scenario[];
 }
 
-export function ExamApp({ certification, basePath, exam, questions, scenarios }: ExamAppProps) {
+export function ExamApp({ certification, basePath, exam, domains, questions, scenarios }: ExamAppProps) {
   const router = useRouter();
   const hydrated = useHydratedProgress();
   const key = sessionKey(certification.id, exam.id);
@@ -106,6 +109,12 @@ export function ExamApp({ certification, basePath, exam, questions, scenarios }:
           </div>
         </dl>
         <ul className="mt-6 list-disc space-y-2 pl-5 leading-relaxed">
+          {exam.draw && (
+            <li>
+              Every start draws a new set that follows the exam weighting, preferring questions you have not
+              seen or saw longest ago.
+            </li>
+          )}
           <li>The timer starts when you begin and keeps running if you close the tab.</li>
           <li>Progress is saved in this browser. You can return and resume before time runs out.</li>
           <li>Correct answers and explanations are shown only after you submit.</li>
@@ -122,7 +131,15 @@ export function ExamApp({ certification, basePath, exam, questions, scenarios }:
             className={button("primary", "lg")}
             onClick={() => {
               if (stale) discardSession(key);
-              startExam(certification.id, exam.id, exam.questionIds, exam.durationMinutes);
+              const ids = exam.draw
+                ? drawBalanced(
+                    questions,
+                    domains,
+                    exam.draw.count,
+                    lastSeenFrom(useProgressStore.getState().progress.attempts, certification.id),
+                  )
+                : exam.questionIds;
+              startExam(certification.id, exam.id, ids, exam.durationMinutes);
               trackEvent("mock_exam_started", { certification: certification.id, exam: exam.id });
             }}
           >

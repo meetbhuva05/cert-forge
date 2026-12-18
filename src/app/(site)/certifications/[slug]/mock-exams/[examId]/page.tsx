@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { button } from "@/components/ui/button";
 import { formatDate, PageHeader } from "@/components/ui/page";
 import { certifications, certPath, examPath, getExam } from "@/features/certifications/catalog";
+import { allocate } from "@/features/exam/utils/draw";
 import { quizJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -27,6 +28,13 @@ export default async function ExamLandingPage({ params }: Props) {
   const { certification: c, exam, questions, scenarios, domains } = getExam(slug, examId);
   const base = certPath(slug);
   const path = examPath(slug, examId);
+  const perDomain = exam.draw
+    ? allocate(
+        domains,
+        exam.draw.count,
+        Object.fromEntries(domains.map((d) => [d.id, questions.filter((q) => q.domainId === d.id).length])),
+      )
+    : null;
   return (
     <>
       <JsonLd
@@ -56,6 +64,8 @@ export default async function ExamLandingPage({ params }: Props) {
           <p className="mt-2 text-muted">
             {exam.questionCount} questions in {exam.durationMinutes} minutes. Updated{" "}
             {formatDate(exam.updated)}.
+            {exam.draw &&
+              ` Each start draws a new set from ${questions.length} published questions, following the domain weighting.`}
           </p>
           <table className="card mt-4 w-full text-sm">
             <caption className="sr-only">Questions per domain</caption>
@@ -76,7 +86,7 @@ export default async function ExamLandingPage({ params }: Props) {
                     {d.name}
                   </th>
                   <td className="p-3 text-right tabular-nums">
-                    {questions.filter((q) => q.domainId === d.id).length}
+                    {perDomain ? perDomain[d.id] : questions.filter((q) => q.domainId === d.id).length}
                   </td>
                 </tr>
               ))}
@@ -84,7 +94,9 @@ export default async function ExamLandingPage({ params }: Props) {
           </table>
         </section>
         <section>
-          <h2 className="text-xl font-semibold">Scenarios you will work through</h2>
+          <h2 className="text-xl font-semibold">
+            {exam.draw ? "Scenarios that can appear" : "Scenarios you will work through"}
+          </h2>
           <ul className="mt-4 space-y-3">
             {scenarios.map((s) => (
               <li key={s.id} className="card p-4">

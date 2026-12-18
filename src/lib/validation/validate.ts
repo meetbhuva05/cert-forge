@@ -103,6 +103,20 @@ export function validateContent(bundle: ContentBundle): string[] {
     if (exam.certificationId !== cert.id) errors.push(`${at} unknown certification ${exam.certificationId}`);
     const version = cert.examVersions.find((v) => v.guideVersion === exam.guideVersion);
     if (!version) errors.push(`${at} unknown exam guide version ${exam.guideVersion}`);
+    if (exam.draw) {
+      if (exam.questionIds.length) errors.push(`${at} a drawn exam must not list questions`);
+      if (exam.draw.count !== exam.questionCount)
+        errors.push(`${at} draws ${exam.draw.count} questions but declares ${exam.questionCount}`);
+      if (exam.isFullLength) errors.push(`${at} a drawn exam cannot be marked full-length`);
+      const published = questions.filter((q) => q.status === "published");
+      if (published.length < exam.draw.count)
+        errors.push(`${at} draws ${exam.draw.count} but only ${published.length} questions are published`);
+      for (const d of domains)
+        if (!published.some((q) => q.domainId === d.id))
+          errors.push(`${at} domain ${d.id} has no published question`);
+      continue;
+    }
+    if (exam.questionIds.length === 0) errors.push(`${at} lists no questions`);
     if (exam.questionIds.length !== exam.questionCount)
       errors.push(`${at} declares ${exam.questionCount} questions but lists ${exam.questionIds.length}`);
     if (version && exam.isFullLength && exam.questionCount !== version.questionCount)
